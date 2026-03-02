@@ -1,0 +1,43 @@
+<odoo>
+    <record id="view_courrier_form" model="ir.ui.view">
+        <field name="name">courrier.form</field>
+        <field name="model">courrier.courrier</field>
+        <field name="arch" type="xml">
+            <form string="Courrier">
+                <sheet>
+                    <group>
+                        <field name="name"/>
+                        <field name="expediteur"/>
+                        <field name="date_reception"/>
+                        <field name="description"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_courrier_list" model="ir.ui.view">
+        <field name="name">courrier.list</field>
+        <field name="model">courrier.courrier</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name"/>
+                <field name="expediteur"/>
+                <field name="date_reception"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="action_courrier" model="ir.actions.act_window">
+        <field name="name">Courriers</field>
+        <field name="res_model">courrier.courrier</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <menuitem id="menu_courrier_root" name="Courrier" sequence="10"/>
+    <menuitem id="menu_courrier"
+              name="Courriers"
+              parent="menu_courrier_root"
+              action="action_courrier"
+              sequence="10"/>
+</odoo>
